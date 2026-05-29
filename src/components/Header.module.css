@@ -1,0 +1,62 @@
+.header { background: #1e293b; color: white; display: flex; flex-direction: column; }
+.darkHeader { background-color: #020617; }
+
+.headerTop {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: clamp(15px, 2vw, 20px) clamp(16px, 4vw, 40px);
+}
+
+.userInfo { display: flex; align-items: center; gap: clamp(15px, 3vw, 25px); }
+
+.avatar { 
+    border-radius: 50%; 
+    width: clamp(60px, 12vw, 120px); 
+    height: clamp(60px, 12vw, 120px); 
+    object-fit: cover;
+}
+
+.subtitle { margin: 0; opacity: 0.8; font-size: clamp(0.8rem, 1.5vw, 1rem); }
+.title { margin: 0; font-size: clamp(1.2rem, 3.5vw, 2.2rem); }
+
+.actions { display: flex; gap: 15px; align-items: center; }
+
+/* Приховуємо бургер на великих екранах */
+.burger {
+    display: none;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+.nav { background: #334155; }
+.darkNav { background-color: #020617; }
+.nav ul { 
+    display: flex; 
+    list-style: none; 
+    margin: 0; 
+    padding: 12px clamp(16px, 4vw, 40px); 
+    gap: 20px;
+}
+.nav a { color: white; text-decoration: none; font-size: 1.05rem; }
+.nav a:hover { text-decoration: underline; }
+.nav a.active { font-weight: bold; border-bottom: 2px solid white; }
+
+/* Media query для мобільних та планшетів */
+@media (max-width: 768px) {
+    .burger { display: block; }
+    
+    .nav ul {
+        display: none; /* За замовчуванням сховано */
+        flex-direction: column;
+        padding: 20px clamp(16px, 4vw, 40px);
+        gap: 15px;
+    }
+    
+    .nav.open ul { 
+        display: flex; /* Показуємо, коли menuOpen === true */
+    }
+}
